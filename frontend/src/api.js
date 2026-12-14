@@ -1,6 +1,10 @@
+import {mockRequest} from './mock.js';
+
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
-async function request(path, {method = 'GET', body} = {}) {
+async function request(path, opts = {}) {
+    if (BASE === 'mock') return mockRequest(path, opts);
+    const {method = 'GET', body} = opts;
     const headers = {};
     if (body) headers['Content-Type'] = 'application/json';
     const token = localStorage.getItem('token');
